@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090C">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Пингвин — закрытый мессенджер</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+<!-- Bootstrap 5.3 (адаптив, сетка, формы). Если CDN недоступен — включается локальный слой совместимости. -->
+<link id="bsCss" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- ═════════════ SVG-спрайт: 24×24, единая сетка, currentColor ═════════════ -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-send" viewBox="0 0 24 24"><path fill="currentColor" d="M3.2 20.4 21 12 3.2 3.6l2.9 7.5 8.4.9-8.4.9-2.9 7.5Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 4.2c4.5 0 8.2 2.9 8.2 6.5s-3.7 6.5-8.2 6.5c-.9 0-1.8-.1-2.6-.3L5 18.6l1.1-3.3c-1.5-1.1-2.3-2.7-2.3-4.6 0-3.6 3.7-6.5 8.2-6.5Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8.6" r="3.3"/><path d="M2.8 19.6c0-3 2.8-5 6.2-5s6.2 2 6.2 5"/><path d="M16.2 5.6a3.2 3.2 0 0 1 0 6.1"/><path d="M17.7 14.9c2.1.5 3.5 2.2 3.5 4.3"/></g></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 9.6v4.8l3.4 1.2 9.4 4.2V4.2L7.4 8.4 4 9.6Z"/><path d="M7.4 15.6v4.2"/><path d="M19.4 9.4a3.6 3.6 0 0 1 0 5.2"/></g></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 3.8h11a1 1 0 0 1 1 1v15.4l-6.5-4.4-6.5 4.4V4.8a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.5 15.5 21 21"/></g></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></g></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M20 10.5l-8.6 8.6a4 4 0 0 1-5.7-5.7l8.7-8.7a2.7 2.7 0 1 1 3.8 3.8l-8.6 8.6a1.4 1.4 0 0 1-2-2l7.9-7.9"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M8.6 14.2a4.3 4.3 0 0 0 6.8 0"/></g><g fill="currentColor"><circle cx="9.2" cy="9.8" r="1"/><circle cx="14.8" cy="9.8" r="1"/></g></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9.2" y="2.8" width="5.6" height="11" rx="2.8"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0"/><path d="M12 17.8V21"/></g></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.8" y="6.6" width="12.6" height="10.8" rx="2.6"/><path d="M15.4 11.4 21 8.8v6.4l-5.6-2.6"/></g></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.2" y="4.6" width="17.6" height="14.8" rx="2.8"/><circle cx="8.6" cy="9.8" r="1.6"/><path d="M3.6 16.4l4.7-4.3 3.4 3 3.1-2.6 4.4 3.9"/></g></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M13.6 3.4H7.4a2 2 0 0 0-2 2v13.2a2 2 0 0 0 2 2h9.2a2 2 0 0 0 2-2V8.4l-5-5Z"/><path d="M13.4 3.6v5h5"/></g></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M3.2 8.4a2 2 0 0 1 2-2h3.6l2.2 2.4h7.8a2 2 0 0 1 2 2v6.4a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2V8.4Z"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.2" y="4.2" width="17.6" height="4.6" rx="1.6"/><path d="M4.8 8.8v9.4a2 2 0 0 0 2 2h10.4a2 2 0 0 0 2-2V8.8"/><path d="M9.8 12.6h4.4"/></g></symbol>
+  <symbol id="i-bell-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M7.4 8.6a4.8 4.8 0 0 1 8.2-3.1"/><path d="M6.6 9.4v3.4l-1.8 2.7h11"/><path d="M16.6 13.2V10l1.8-2.4"/><path d="M10 18.6a2.2 2.2 0 0 0 4 0"/><path d="M3.6 3.6 20.4 20.4"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M9.4 3.4h5.2l-.9 5.4 3 3.2H7.3l3-3.2-.9-5.4Z"/><path d="M12 12v8.6"/></g></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 5.4 4 10.6l5.4 5.2"/><path d="M4 10.6h8.6A6.4 6.4 0 0 1 19 17v1.6"/></g></symbol>
+  <symbol id="i-forward" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 5.4 20 10.6l-5.4 5.2"/><path d="M20 10.6h-8.6A6.4 6.4 0 0 0 5 17v1.6"/></g></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 20h4l10-10a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="M14.6 6.6 17.4 9.4"/></g></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 7.2h14.8"/><path d="M9.4 4.6h5.2l.6 2.6H8.8l.6-2.6Z"/><path d="M6.6 7.2 7.5 20a1.4 1.4 0 0 0 1.4 1.3h6.2A1.4 1.4 0 0 0 16.5 20l.9-12.8"/><path d="M10.4 11.4v5.8M13.6 11.4v5.8"/></g></symbol>
+  <symbol id="i-check2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 12.8 5.4 16.4 11.4 8.6"/><path d="M8.6 15.6l1.8 1.8 7.8-9.6"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4.6 12.6 9.4 17.4 19.6 6.8"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M5.6 5.6 18.4 18.4M18.4 5.6 5.6 18.4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7.4h9.4M18.6 7.4H20M4 16.6h3.4M11 16.6h9"/><circle cx="16" cy="7.4" r="2.4"/><circle cx="8.4" cy="16.6" r="2.4"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.6 20.4c0-3.8 3.3-6.2 7.4-6.2s7.4 2.4 7.4 6.2"/></g></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 4.4H6.8a2 2 0 0 0-2 2v11.2a2 2 0 0 0 2 2h7.8"/><path d="M11.6 12h9"/><path d="M17.8 8.6 21.2 12l-3.4 3.4"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M6.5 3.4h3l1.5 3.8-2 1.5a12 12 0 0 0 6.3 6.3l1.5-2 3.8 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.5 5.6a2 2 0 0 1 2-2.2Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 5 6v5.6c0 4.3 2.8 7.6 7 9.2 4.2-1.6 7-4.9 7-9.2V6l-7-2.8Z"/><path d="M8.8 11.8 11.2 14.2 15.4 9.6"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 5.4 8 12l6.6 6.6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9.4 5.4 16 12l-6.6 6.6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 4.6v14.8M5.4 12.6 12 19.2l6.6-6.6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 4.8 19 12 8 19.2V4.8Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx="1.1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.1"/></g></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8v10.4M7.6 10.2 12 14.6l4.4-4.4"/><path d="M4.4 16.4v2.2a1.6 1.6 0 0 0 1.6 1.6h12a1.6 1.6 0 0 0 1.6-1.6v-2.2"/></g></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 3.6H3.6V9M15 3.6h5.4V9M9 20.4H3.6V15M15 20.4h5.4V15"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.8"/></g></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5.4 7.6A11.8 11.8 0 0 0 2.6 12s3.4 6.2 9.4 6.2c1.5 0 2.9-.4 4.1-1M18.4 15.4A12.6 12.6 0 0 0 21.4 12S18 5.8 12 5.8c-.8 0-1.6.1-2.3.3"/><path d="M3.6 3.6 20.4 20.4"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8.6" y="8.6" width="11.6" height="11.6" rx="2.4"/><path d="M15.2 5.6a2 2 0 0 0-2-2H5.8a2 2 0 0 0-2 2v7.4a2 2 0 0 0 2 2"/></g></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9.6 14.4 14.4 9.6"/><path d="M11.2 7.6l1.6-1.6a3.9 3.9 0 0 1 5.5 5.5l-1.6 1.6"/><path d="M12.8 16.4 11.2 18a3.9 3.9 0 0 1-5.5-5.5l1.6-1.6"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4.8" y="10.4" width="14.4" height="9.4" rx="2.4"/><path d="M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8.2" cy="12" r="3.6"/><path d="M11.8 12h8.4M17.4 12v2.8M20.2 12v2.2"/></g></symbol>
+  <symbol id="i-at" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3.8"/><path d="M15.8 8.2v4.6a2.6 2.6 0 0 0 5.2 0V12a9 9 0 1 0-4 7.4"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4.6" width="18" height="14.8" rx="2.4"/><path d="M7.6 4.6v14.8M16.4 4.6v14.8M3 9.6h4.6M3 14.4h4.6M16.4 9.6H21M16.4 14.4H21"/></g></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="7" cy="17.4" r="2.6"/><circle cx="17.6" cy="15.2" r="2.6"/><path d="M9.6 17.4V8.2l10.6-2.2v9.2"/></g></symbol>
+  <symbol id="i-mic-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9.2 9.4V5.6a2.8 2.8 0 0 1 5.6 0v5.2"/><path d="M5.6 11.4a6.4 6.4 0 0 0 9.3 5.7"/><path d="M12 17.8V21"/><path d="M3.6 3.6 20.4 20.4"/></g></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.4V10h-5.6"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.6"/></g><circle cx="12" cy="8" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2.6 8.4A14.6 14.6 0 0 1 12 5.2M21.4 8.4a14.6 14.6 0 0 0-4.6-2.6"/><path d="M6 12.2a10 10 0 0 1 3.4-1.6M18 12.2a10 10 0 0 0-2.2-1.2"/><path d="M9.4 15.8a4.6 4.6 0 0 1 5.2 0"/><path d="M12 19.4h.01"/><path d="M3.6 3.6 20.4 20.4"/></g></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14.6 3.6 9.4 8.8l5.8 5.8 5.2-5.2-5.8-5.8Z"/><path d="M9.4 8.8 3.6 14.6l5.8 5.8 5.8-5.8"/></g></symbol>
+</svg>
+
+<!-- ═════════════════════════ ЭКРАН ВХОДА ═════════════════════════ -->
+<section id="authScreen" class="auth" aria-label="Вход в Пингвин">
+  <div class="auth__glow" aria-hidden="true"></div>
+  <div class="auth__inner">
+
+    <div class="auth__pitch">
+      <div class="brand brand--lg">
+        <span class="brand__mark"><svg class="ico"><use href="#i-chat"></use></svg></span>
+        <span class="brand__text">
+          <b>Пингвин</b>
+          <i>закрытый контур</i>
+        </span>
+      </div>
+      <h1>Мессенджер<br>для своей команды</h1>
+      <p class="auth__lead">
+        50 закрытых слотов, никакой публичной регистрации. Личные чаты, группы,
+        каналы, файлы, голосовые и видео — в одном окне, на любом устройстве.
+      </p>
+      <ul class="auth__feats">
+        <li><svg class="ico"><use href="#i-shield"></use></svg><span>Доступ только по коду <code>PNG-XXXX-XXXX-XXXX</code></span></li>
+        <li><svg class="ico"><use href="#i-lock"></use></svg><span>Файлы отдаются через авторизованный прокси</span></li>
+        <li><svg class="ico"><use href="#i-users"></use></svg><span>Группы, каналы, «Избранное», папки</span></li>
+        <li><svg class="ico"><use href="#i-phone"></use></svg><span>Адаптив: телефон, планшет, ноутбук, 4K</span></li>
+      </ul>
+      <div class="auth__note">Сборка HTML5 + CSS3 + JS + PHP · Bootstrap 5</div>
+    </div>
+
+    <div class="auth__panel">
+      <div class="auth__tabs" role="tablist" aria-label="Способ входа">
+        <button class="auth__tab is-active" data-method="code" role="tab" type="button">
+          <svg class="ico"><use href="#i-key"></use></svg>Код
+        </button>
+        <button class="auth__tab" data-method="phone" role="tab" type="button">
+          <svg class="ico"><use href="#i-phone"></use></svg>Телефон
+        </button>
+        <button class="auth__tab" data-method="yandex" role="tab" type="button">
+          <span class="auth__tabYa">Я</span>Яндекс
+        </button>
+        <button class="auth__tab" data-method="vk" role="tab" type="button">
+          <span class="auth__tabVk">VK</span>VK ID
+        </button>
+      </div>
+
+      <form id="authForm" autocomplete="on" novalidate>
+        <!-- КОД -->
+        <div class="auth__pane is-active" data-pane="code">
+          <label class="field">
+            <span class="field__label">Код доступа</span>
+            <input class="input input--code" id="codeInput" name="access_code" type="text"
+                   placeholder="PNG-XXXX-XXXX-XXXX" inputmode="text" autocapitalize="characters"
+                   spellcheck="false" autocomplete="off" maxlength="19" required>
+            <span class="field__hint">Выдаётся администратором. Один код — один аккаунт.</span>
+          </label>
+        </div>
+
+        <!-- ТЕЛЕФОН -->
+        <div class="auth__pane" data-pane="phone">
+          <label class="field">
+            <span class="field__label">Код доступа</span>
+            <input class="input input--code" id="phoneCode" type="text" placeholder="PNG-XXXX-XXXX-XXXX"
+                   inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="19">
+          </label>
+          <label class="field">
+            <span class="field__label">Телефон</span>
+            <input class="input" id="phoneNumber" type="tel" placeholder="+7 900 000-00-00" autocomplete="tel">
+          </label>
+          <label class="field">
+            <span class="field__label">Пароль <i class="field__opt">при первом входе задаётся</i></span>
+            <input class="input" id="phonePass" type="password" placeholder="Минимум 6 символов" autocomplete="new-password">
+          </label>
+        </div>
+
+        <!-- ЯНДЕКС -->
+        <div class="auth__pane" data-pane="yandex">
+          <label class="field">
+            <span class="field__label">Код доступа</span>
+            <input class="input input--code" id="yaCode" type="text" placeholder="PNG-XXXX-XXXX-XXXX"
+                   inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="19">
+          </label>
+          <label class="field">
+            <span class="field__label">Почта Яндекс ID <i class="field__opt">демо-режим</i></span>
+            <input class="input" id="yaEmail" type="email" placeholder="you@yandex.ru" autocomplete="email">
+          </label>
+          <p class="auth__warn" id="yaWarn">MOCK_OAUTH включён: вход имитируется без реального OAuth.
+            После настройки ключей в <code>api/config.php</code> кнопка ведёт на oauth.yandex.ru.</p>
+        </div>
+
+        <!-- VK -->
+        <div class="auth__pane" data-pane="vk">
+          <label class="field">
+            <span class="field__label">Код доступа</span>
+            <input class="input input--code" id="vkCode" type="text" placeholder="PNG-XXXX-XXXX-XXXX"
+                   inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="19">
+          </label>
+          <p class="auth__warn">Демо-режим VK ID. Реальный вход — после заполнения
+            <code>VK_CLIENT_ID</code> и <code>VK_CLIENT_SECRET</code>.</p>
+        </div>
+
+        <div class="auth__error" id="authError" hidden></div>
+
+        <button class="pg-btn pg-btn--primary auth__submit" type="submit" id="authSubmit">
+          <span>Войти</span>
+          <svg class="ico"><use href="#i-right"></use></svg>
+        </button>
+      </form>
+
+      <div class="auth__foot">
+        <svg class="ico"><use href="#i-lock"></use></svg>
+        <span>Соединение защищено: HttpOnly-сессии, CSRF-токены, ограничение попыток входа.</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═════════════════════════ ПРИЛОЖЕНИЕ ═════════════════════════ -->
+<div class="app" id="app" hidden>
+
+  <!-- ─────────── Сайдбар ─────────── -->
+  <aside class="sb" id="sidebar" aria-label="Список чатов">
+    <header class="sb__head">
+      <button class="icon-btn sb__burger" id="sbBurger" type="button" aria-label="Меню">
+        <svg class="ico"><use href="#i-menu"></use></svg>
+      </button>
+      <div class="brand brand--sm">
+        <span class="brand__mark"><svg class="ico"><use href="#i-chat"></use></svg></span>
+        <span class="brand__text"><b>Пингвин</b><i>закрытый контур</i></span>
+      </div>
+      <button class="icon-btn" id="newChatBtn" type="button" aria-label="Новый чат" title="Новый чат (Ctrl+N)">
+        <svg class="ico"><use href="#i-plus"></use></svg>
+      </button>
+    </header>
+
+    <div class="sb__search">
+      <svg class="ico search__ico"><use href="#i-search"></use></svg>
+      <input class="search__input" id="globalSearch" type="search" placeholder="Поиск чатов и людей"
+             autocomplete="off" aria-label="Поиск">
+      <button class="search__clear" id="searchClear" type="button" hidden aria-label="Очистить">
+        <svg class="ico"><use href="#i-close"></use></svg>
+      </button>
+      <kbd class="search__kbd">Ctrl K</kbd>
+    </div>
+
+    <nav class="folders" id="folders" aria-label="Папки">
+      <button class="folder is-active" data-folder="all" type="button">Все</button>
+      <button class="folder" data-folder="personal" type="button">Личные</button>
+      <button class="folder" data-folder="groups" type="button">Группы</button>
+      <button class="folder" data-folder="channels" type="button">Каналы</button>
+      <button class="folder" data-folder="archived" type="button">Архив</button>
+    </nav>
+
+    <div class="sb__list" id="chatList" role="list"></div>
+
+    <div class="sb__empty" id="chatListEmpty" hidden>
+      <svg class="ico"><use href="#i-chat"></use></svg>
+      <p>Пока пусто</p>
+      <span>Создайте чат или войдите по приглашению</span>
+    </div>
+
+    <footer class="sb__foot">
+      <button class="me" id="meBtn" type="button">
+        <span class="avatar avatar--40" id="meAvatar"></span>
+        <span class="me__text">
+          <b id="meName">—</b>
+          <i id="meStatus">в сети</i>
+        </span>
+        <svg class="ico me__gear"><use href="#i-settings"></use></svg>
+      </button>
+    </footer>
+  </aside>
+
+  <!-- ─────────── Область чата ─────────── -->
+  <main class="chat" id="chatPane">
+    <div class="empty" id="chatEmpty">
+      <div class="empty__card">
+        <div class="empty__mark"><svg class="ico"><use href="#i-chat"></use></svg></div>
+        <h2>Выберите чат</h2>
+        <p>Слева — список диалогов, групп и каналов. Или начните новый разговор:
+          поиск, «Новый чат», переход по инвайт-ссылке.</p>
+        <div class="empty__hints">
+          <span><kbd>Ctrl</kbd>+<kbd>K</kbd> поиск</span>
+          <span><kbd>Ctrl</kbd>+<kbd>N</kbd> новый чат</span>
+          <span><kbd>Esc</kbd> закрыть</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="cv" id="chatView" hidden aria-label="Диалог">
+      <header class="cv__head">
+        <button class="icon-btn cv__back" id="chatBack" type="button" aria-label="Назад к списку">
+          <svg class="ico"><use href="#i-back"></use></svg>
+        </button>
+        <button class="cv__peer" id="chatInfoBtn" type="button">
+          <span class="avatar avatar--40" id="chatAvatar"></span>
+          <span class="cv__peerText">
+            <b id="chatTitle">—</b>
+            <i id="chatSub">—</i>
+          </span>
+        </button>
+        <div class="cv__actions">
+          <button class="icon-btn" id="chatSearchBtn" type="button" title="Поиск в чате">
+            <svg class="ico"><use href="#i-search"></use></svg>
+          </button>
+          <button class="icon-btn" id="chatMenuBtn" type="button" title="Меню чата">
+            <svg class="ico"><use href="#i-dots"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="cv__searchbar" id="chatSearchBar" hidden>
+        <svg class="ico"><use href="#i-search"></use></svg>
+        <input class="cv__searchInput" id="chatSearchInput" type="search" placeholder="Найти в этом чате…" autocomplete="off">
+        <span class="cv__searchCount" id="chatSearchCount"></span>
+        <button class="icon-btn icon-btn--sm" id="chatSearchClose" type="button" aria-label="Закрыть поиск">
+          <svg class="ico"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+
+      <button class="pinned" id="pinnedBar" type="button" hidden>
+        <span class="pinned__bar"></span>
+        <span class="pinned__ico"><svg class="ico"><use href="#i-pin"></use></svg></span>
+        <span class="pinned__body">
+          <b>Закреплённое сообщение</b>
+          <i id="pinnedText"></i>
+        </span>
+        <span class="pinned__close" id="pinnedClose" role="button" aria-label="Открепить">
+          <svg class="ico"><use href="#i-close"></use></svg>
+        </span>
+      </button>
+
+      <div class="msgs" id="msgsScroll" tabindex="0">
+        <div class="msgs__inner" id="msgsInner">
+          <button class="msgs__more" id="loadMore" type="button" hidden>Показать более раннее</button>
+          <div id="msgsList"></div>
+        </div>
+      </div>
+
+      <button class="jump" id="jumpBtn" type="button" hidden aria-label="Вниз">
+        <svg class="ico"><use href="#i-down"></use></svg>
+        <span class="jump__badge" id="jumpBadge" hidden></span>
+      </button>
+
+      <div class="composer" id="composer">
+        <div class="composer__reply" id="replyBar" hidden>
+          <svg class="ico"><use href="#i-reply"></use></svg>
+          <span class="composer__replyText">
+            <b id="replyName">—</b>
+            <i id="replyBody"></i>
+          </span>
+          <button class="icon-btn icon-btn--sm" id="replyCancel" type="button" aria-label="Отменить">
+            <svg class="ico"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+
+        <div class="composer__edit" id="editBar" hidden>
+          <svg class="ico"><use href="#i-edit"></use></svg>
+          <span class="composer__replyText"><b>Редактирование</b><i id="editBody"></i></span>
+          <button class="icon-btn icon-btn--sm" id="editCancel" type="button" aria-label="Отменить">
+            <svg class="ico"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+
+        <div class="composer__attach" id="attachPreview" hidden></div>
+
+        <div class="composer__row">
+          <button class="icon-btn" id="attachBtn" type="button" title="Прикрепить">
+            <svg class="ico"><use href="#i-clip"></use></svg>
+          </button>
+
+          <div class="composer__field">
+            <textarea class="composer__input" id="msgInput" rows="1" placeholder="Написать сообщение…"
+                      maxlength="8000" aria-label="Текст сообщения"></textarea>
+            <div class="composer__overlay" id="typingOverlay" hidden>
+              <span class="dots"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+
+          <button class="icon-btn" id="emojiBtn" type="button" title="Эмодзи">
+            <svg class="ico"><use href="#i-smile"></use></svg>
+          </button>
+          <button class="icon-btn icon-btn--send" id="sendBtn" type="button" title="Отправить (Enter)" hidden>
+            <svg class="ico"><use href="#i-send"></use></svg>
+          </button>
+          <button class="icon-btn" id="voiceBtn" type="button" title="Голосовое сообщение">
+            <svg class="ico"><use href="#i-mic"></use></svg>
+          </button>
+        </div>
+
+        <div class="rec" id="recPanel" hidden>
+          <span class="rec__dot"></span>
+          <span class="rec__timer" id="recTimer">0:00</span>
+          <span class="rec__hint" id="recHint">Идёт запись голосового…</span>
+          <button class="pg-btn pg-btn--ghost btn--sm" id="recCancel" type="button">Отменить</button>
+          <button class="pg-btn pg-btn--primary btn--sm" id="recSend" type="button">Отправить</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- служебные узлы -->
+<div id="modalRoot"></div>
+<div id="ctxRoot"></div>
+<div id="toastRoot" class="toasts" aria-live="polite"></div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox__bar">
+    <span id="lbTitle"></span>
+    <a class="icon-btn" id="lbDownload" href="#" download title="Скачать">
+      <svg class="ico"><use href="#i-download"></use></svg>
+    </a>
+    <button class="icon-btn" id="lbClose" type="button" aria-label="Закрыть">
+      <svg class="ico"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+  <div class="lightbox__stage" id="lbStage"></div>
+</div>
+
+<input type="file" id="fileImage" accept="image/jpeg,image/png,image/webp,image/gif" hidden multiple>
+<input type="file" id="fileVideo" accept="video/mp4,video/webm,video/quicktime" hidden>
+<input type="file" id="fileAny" hidden multiple>
+<input type="file" id="fileAvatar" accept="image/jpeg,image/png,image/webp" hidden>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/chats.js"></script>
+<script src="assets/js/messages.js"></script>
+<script src="assets/js/boot.js"></script>
+</body>
+</html>
